@@ -1,5 +1,5 @@
 # Welcome to the ads1x15 wiki!
-This is the wiki of ads1x15 software. These drivers are part of the software developed within the H2020 Newton Project, funded by the European Union with grant n. 688503.  This software is in its early development stage and it is currently still under test. For more information concerning Newton Project you may refer to the project web page (<http://newtonproject.eu>) or to the page maintained by me at San Pablo University in Madrid (<http://newton.eps.uspceu.es>).
+This is the wiki of ads1x15 software. These drivers are part of the software developed within the H2020 Newton Project, funded by the European Union with grant n. 688503.  This software is written in JavaScript and is based on a previous Python implementation by K. Townsend. It is in its early development stage and is currently still under test. For more information concerning Newton Project you may refer to the project web page (<http://newtonproject.eu>) or to the page maintained by me at San Pablo University in Madrid (<http://newton.eps.uspceu.es>).
 
 ***
 ## APIs documentation
