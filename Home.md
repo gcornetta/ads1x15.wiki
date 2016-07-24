@@ -36,3 +36,21 @@ Gets a differential ADC reading from channels 1 and 3 in mV. Pseudo-method imple
 
 ### readADCDifferential23(pga, sps)
 Gets a differential ADC reading from channels 2 and 3 in mV. Pseudo-method implemented calling `readADCDifferential()` with `chP=2`and `chN=3`.
+
+
+### startContinuousConversion(channel, pga, sps)
+1. `channel`: the device channel
+2. `pga`: the programmable gain of the ADC
+3. `sps`: the number of samples per second
+
+
+Starts the continuous conversion mode and returns the first ADC reading in mV from the specified channel. The `pga` must be given in mV. Refer to the IC datasheet for the supported values.
+
+### startContinuousDifferentialConversion(chP, chN, pga, sps)
+1. `chP`: the positive channel
+2. `chN`: the negative channel
+3. `pga`: the programmable gain of the ADC
+4. `sps`: the number of samples per second
+
+
+Starts the continuous differential conversion mode and returns the first ADC reading in mV as the difference from the specified channels. The `pga` must be given in mV. Refer to the IC datasheet for the supported values.
