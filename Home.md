@@ -1,0 +1,17 @@
+# Welcome to the ads1x15 wiki!
+This is the wiki of ads1x15 software. These drivers are part of the software developed within the H2020 Newton Project, funded by the European Union with grant n. 688503.  This software is in its early development stage and it is currently still under test. For more information concerning Newton Project you may refer to the project web page (<http://newtonproject.eu>) or to the page maintained by me at San Pablo University in Madrid (<http://newton.eps.uspceu.es>).
+
+***
+## APIs documentation
+Before using this software don't forget to read first the information provided in the *README.md* file and to have a look to the coding examples in the `/test`folder.
+
+###  Class constructor: ADS1X15(address, ic, debug)
+1. `address`: the address of the I2C device.
+2. `ic`: the target ADC (either `ADS1015`or `ADS1115`)
+3. `debug`: switch used to generate traces in `debug`mode
+
+### readADCSingleEnded(channel, pga, sps)
+1. `channel`: the device channel
+2. `pga`: the programmable gain of the ADC
+3. `sps`: the number of samples per second
+Gets a single-ended ADC reading from the specified channel in mV. The `pga` must be given in mV. Refer to the IC datasheet for the supported values.
