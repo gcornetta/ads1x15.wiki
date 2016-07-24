@@ -27,6 +27,11 @@ Gets a single-ended ADC reading from the specified channel in mV. The `pga` must
 
 Gets a differential ADC reading from channels `chP` and `chN` in mV. The `pga` must be given in mV. Refer to the IC datasheet for the supported values.
 
+
+### readADCDifferential01(pga, sps)
+Gets a differential ADC reading from channels 0 and 1 in mV. Pseudo-method implemented calling `readADCDifferential()` with `chP=0`and `chN=1`.
+
+
 ### readADCDifferential03(pga, sps)
 Gets a differential ADC reading from channels 0 and 3 in mV. Pseudo-method implemented calling `readADCDifferential()` with `chP=0`and `chN=3`.
 
@@ -66,17 +71,22 @@ Returns the last ADC conversion result in mV.
 
 ### startSingleEndedComparator(channel, thresholdHigh, thresholdLow, pga, sps, activeLow, traditionalMode, latching, numReadings)
 1. `channel`: the device channel
-2. `thresholdHigh`:
-3. `thresholdLow`:
+2. `thresholdHigh`: voltage upper threshold
+3. `thresholdLow`: voltage lower threshold
 4. `pga`: the programmable gain of the ADC
 5. `sps`: the number of samples per second
 6. `activeLow`:
-7. `tradionalMode`:
-8. `latching`:
-9. `numReadings`:
+7. `tradionalMode`: flag to select between traditional and window mode
+8. `latching`: flag to select latching mode
+9. `numReadings`: number of readings necessary to trigger an alert
 
 Starts the comparator mode on the specified channel. The supported modes are: 
 
 * Traditional
 * Window
 * Latching
+
+
+Starts the comparator mode on the specified channel. see datasheet. In traditional mode it alerts (ALERT pin will go low)  when voltage exceeds `thresholdHigh` until it falls below `thresholdLow` (both given in mV). In window mode (`traditionalMode=false`) it alerts when voltage doesn't lie between both thresholds. In latching mode the alert will continue until the conversion value is read. `numReadings` controls how many readings are necessary to trigger an alert: 1, 2 or 4.
+
+Use `getLastConversionResults()` to read the current value  (which may differ from the one that triggered the alert) and clear the alert pin in latching mode. This function starts the continuous conversion mode. The `sps` controls the sample rate and the `pga` the gain.
