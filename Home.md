@@ -65,11 +65,11 @@ Returns the last ADC conversion result in mV.
 
 
 ### startSingleEndedComparator(channel, thresholdHigh, thresholdLow, pga, sps, activeLow, traditionalMode, latching, numReadings)
-1. `channel`:
+1. `channel`: the device channel
 2. `thresholdHigh`:
 3. `thresholdLow`:
-4. `pga`:
-5. `sps`:
+4. `pga`: the programmable gain of the ADC
+5. `sps`: the number of samples per second
 6. `activeLow`:
 7. `tradionalMode`:
 8. `latching`:
