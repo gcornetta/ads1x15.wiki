@@ -17,3 +17,12 @@ Before using this software don't forget to read first the information provided i
 
 
 Gets a single-ended ADC reading from the specified channel in mV. The `pga` must be given in mV. Refer to the IC datasheet for the supported values.
+
+### readADCDifferential(chP, chN, pga, sps)
+1. `chP`: the positive channel
+2. `chN`: the negative channel
+3. `pga`: the programmable gain of the ADC
+4. `sps`: the number of samples per second
+
+
+Gets a differential ADC reading from channels `chP` and `chN` in mV. The `pga` must be given in mV. Refer to the IC datasheet for the supported values.
