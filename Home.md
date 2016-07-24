@@ -75,7 +75,7 @@ Returns the last ADC conversion result in mV.
 3. `thresholdLow`: voltage lower threshold
 4. `pga`: the programmable gain of the ADC
 5. `sps`: the number of samples per second
-6. `activeLow`:
+6. `activeLow`: when `false`, this flag sets the active logical value of the ALERT pin of the ADC to `low` 
 7. `tradionalMode`: flag to select between traditional and window mode
 8. `latching`: flag to select latching mode
 9. `numReadings`: number of readings necessary to trigger an alert
@@ -90,3 +90,8 @@ Starts the comparator mode on the specified channel. The supported modes are:
 Starts the comparator mode on the specified channel. see datasheet. In traditional mode it alerts (ALERT pin will go low)  when voltage exceeds `thresholdHigh` until it falls below `thresholdLow` (both given in mV). In window mode (`traditionalMode=false`) it alerts when voltage doesn't lie between both thresholds. In latching mode the alert will continue until the conversion value is read. `numReadings` controls how many readings are necessary to trigger an alert: 1, 2 or 4.
 
 Use `getLastConversionResults()` to read the current value  (which may differ from the one that triggered the alert) and clear the alert pin in latching mode. This function starts the continuous conversion mode. The `sps` controls the sample rate and the `pga` the gain.
+
+### startDifferentialComparator (chP, chN, thresholdHigh, thresholdLow, pga, sps, activeLow, traditionalMode, latching, numReadings)
+
+Starts the differential comparator mode on the specified channels (`chP`and `chN`). Refer to `startSingleEndedComparator(...)` for the information about the input parameters.
+
