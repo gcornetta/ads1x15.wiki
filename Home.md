@@ -26,3 +26,13 @@ Gets a single-ended ADC reading from the specified channel in mV. The `pga` must
 
 
 Gets a differential ADC reading from channels `chP` and `chN` in mV. The `pga` must be given in mV. Refer to the IC datasheet for the supported values.
+
+### readADCDifferential03(pga, sps)
+Gets a differential ADC reading from channels 0 and 3 in mV. Pseudo-method implemented calling `readADCDifferential()` with `chP=0`and `chN=3`.
+
+### readADCDifferential13(pga, sps)
+Gets a differential ADC reading from channels 1 and 3 in mV. Pseudo-method implemented calling `readADCDifferential()` with `chP=1`and `chN=3`.
+
+
+### readADCDifferential23(pga, sps)
+Gets a differential ADC reading from channels 2 and 3 in mV. Pseudo-method implemented calling `readADCDifferential()` with `chP=2`and `chN=3`.
