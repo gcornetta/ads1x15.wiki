@@ -14,4 +14,6 @@ Before using this software don't forget to read first the information provided i
 1. `channel`: the device channel
 2. `pga`: the programmable gain of the ADC
 3. `sps`: the number of samples per second
+
+
 Gets a single-ended ADC reading from the specified channel in mV. The `pga` must be given in mV. Refer to the IC datasheet for the supported values.
