@@ -54,3 +54,29 @@ Starts the continuous conversion mode and returns the first ADC reading in mV fr
 
 
 Starts the continuous differential conversion mode and returns the first ADC reading in mV as the difference from the specified channels. The `pga` must be given in mV. Refer to the IC datasheet for the supported values.
+
+
+### stopContinuousConversion()
+Stops the ADC's conversions when in continuous mode and resets the configuration to its default value.
+
+
+### getLastConversionResults()
+Returns the last ADC conversion result in mV.
+
+
+### startSingleEndedComparator(channel, thresholdHigh, thresholdLow, pga, sps, activeLow, traditionalMode, latching, numReadings)
+1. `channel`:
+2. `thresholdHigh`:
+3. `thresholdLow`:
+4. `pga`:
+5. `sps`:
+6. `activeLow`:
+7. `tradionalMode`:
+8. `latching`:
+9. `numReadings`:
+
+Starts the comparator mode on the specified channel. The supported modes are: 
+
+* Traditional
+* Window
+* Latching
